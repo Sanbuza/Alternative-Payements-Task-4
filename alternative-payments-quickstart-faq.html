@@ -1,0 +1,975 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Alternative Payments – Partner Quick-Start Guide</title>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --purple-dark:  #2e1760;
+      --purple-mid:   #4a2590;
+      --purple-light: #6b3db5;
+      --teal:         #00c9b1;
+      --teal-light:   #e0faf6;
+      --bg:           #f6f4fb;
+      --white:        #ffffff;
+      --text:         #1a1a2e;
+      --muted:        #6b6b8a;
+      --border:       #e4dff5;
+    }
+
+    body {
+      font-family: 'Segoe UI', Arial, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.7;
+    }
+
+    /* ─── HEADER ─── */
+    header {
+      background: linear-gradient(135deg, var(--purple-dark) 0%, var(--purple-mid) 55%, #3a1f80 100%);
+      color: var(--white);
+      position: relative;
+      overflow: hidden;
+    }
+
+    header::before {
+      content: '';
+      position: absolute;
+      width: 360px; height: 360px;
+      background: radial-gradient(circle, rgba(0,201,177,0.32) 0%, transparent 70%);
+      top: -100px; left: -100px;
+      border-radius: 50%;
+      pointer-events: none;
+    }
+
+    header::after {
+      content: '';
+      position: absolute;
+      width: 200px; height: 200px;
+      background: radial-gradient(circle, rgba(0,201,177,0.15) 0%, transparent 70%);
+      bottom: -50px; right: 80px;
+      border-radius: 50%;
+      pointer-events: none;
+    }
+
+    .header-inner {
+      position: relative;
+      z-index: 1;
+      padding: 36px 40px 32px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 24px;
+      flex-wrap: wrap;
+    }
+
+    /* AP branding block */
+    .ap-brand {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+    }
+
+    .ap-mark { width: 48px; height: 52px; }
+
+    .ap-text-block { text-align: left; }
+    .ap-text-block .ap-alt { font-size: 1.5rem; font-weight: 700; line-height: 1.1; }
+    .ap-text-block .ap-pay { font-size: 0.85rem; font-weight: 300; letter-spacing: 0.1em; text-transform: uppercase; opacity: 0.72; }
+
+    /* Partner logo block */
+    .partner-block {
+      display: flex;
+      flex-direction: column;
+      align-items: flex-end;
+      gap: 6px;
+    }
+
+    .partner-label {
+      font-size: 0.65rem;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      opacity: 0.6;
+    }
+
+    .sps-logo-wrap {
+      background: rgba(255,255,255,0.12);
+      border: 1px solid rgba(255,255,255,0.2);
+      border-radius: 10px;
+      padding: 10px 16px;
+      display: flex;
+      align-items: center;
+    }
+
+    /* ── title row ── */
+    .header-title-row {
+      position: relative;
+      z-index: 1;
+      text-align: center;
+      padding: 0 40px 36px;
+    }
+
+    .header-title-row h1 {
+      font-size: 1.9rem;
+      font-weight: 700;
+      margin-bottom: 8px;
+    }
+
+    .header-title-row h1 em { color: var(--teal); font-style: normal; }
+
+    .header-title-row p {
+      font-size: 0.97rem;
+      opacity: 0.82;
+      max-width: 560px;
+      margin: 0 auto;
+    }
+
+    /* ─── TEAL STRIP ─── */
+    .teal-strip {
+      background: var(--teal);
+      color: var(--purple-dark);
+      text-align: center;
+      padding: 13px 32px;
+      font-size: 0.91rem;
+      font-weight: 600;
+    }
+
+    /* ─── MAIN ─── */
+    main { max-width: 840px; margin: 38px auto; padding: 0 20px 70px; }
+
+    .eyebrow {
+      font-size: 0.68rem; font-weight: 700;
+      letter-spacing: 0.16em; text-transform: uppercase;
+      color: var(--purple-light); margin-bottom: 5px;
+    }
+
+    /* ─── INTRO CARD ─── */
+    .intro-card {
+      background: var(--white);
+      border-radius: 14px;
+      padding: 26px 30px;
+      margin-bottom: 36px;
+      border-left: 5px solid var(--teal);
+      box-shadow: 0 2px 10px rgba(74,37,144,0.08);
+    }
+
+    .intro-card h2 { font-size: 1.12rem; color: var(--purple-dark); margin-bottom: 8px; }
+    .intro-card p  { font-size: 0.95rem; color: #444; }
+
+    /* ─── PROGRESS STEPS ─── */
+    .steps-meta { margin-bottom: 10px; }
+    .steps-hint { font-size: 0.81rem; color: var(--muted); margin-bottom: 14px; }
+
+    .steps-bar {
+      display: flex; gap: 0;
+      margin-bottom: 10px;
+      border-radius: 12px;
+      overflow: hidden;
+      box-shadow: 0 2px 10px rgba(74,37,144,0.09);
+    }
+
+    .step {
+      flex: 1;
+      background: var(--white);
+      padding: 18px 12px;
+      text-align: center;
+      border-right: 1px solid var(--border);
+      cursor: pointer;
+      transition: background 0.17s;
+      user-select: none;
+    }
+
+    .step:last-child { border-right: none; }
+    .step:hover { background: #f0ebfc; }
+    .step.done  { background: var(--teal-light); }
+
+    .step .num {
+      width: 32px; height: 32px;
+      border-radius: 50%;
+      background: var(--purple-dark);
+      color: var(--white);
+      font-size: 0.83rem; font-weight: 700;
+      display: flex; align-items: center; justify-content: center;
+      margin: 0 auto 8px;
+      transition: background 0.17s;
+    }
+
+    .step.done .num { background: var(--teal); color: var(--purple-dark); }
+    .step.done .num::after { content: '✓'; }
+    .step.done .num span  { display: none; }
+
+    .step .step-title { font-size: 0.78rem; font-weight: 700; color: var(--purple-dark); margin-bottom: 3px; }
+    .step.done .step-title { color: #00907f; }
+    .step .step-time  { font-size: 0.68rem; color: var(--muted); }
+
+    .steps-progress-text {
+      text-align: right;
+      font-size: 0.77rem; color: var(--muted);
+      margin-bottom: 36px;
+    }
+
+    .steps-progress-text strong { color: var(--purple-light); }
+
+    /* ─── FAQ ─── */
+    .faq-section-title {
+      font-size: 1.18rem; font-weight: 700;
+      color: var(--purple-dark);
+      margin: 36px 0 14px;
+      padding-bottom: 9px;
+      border-bottom: 2px solid var(--border);
+    }
+
+    .faq-item {
+      background: var(--white);
+      border-radius: 11px;
+      margin-bottom: 11px;
+      box-shadow: 0 1px 6px rgba(74,37,144,0.07);
+      overflow: hidden;
+      border: 1px solid transparent;
+      transition: border-color 0.15s;
+    }
+
+    .faq-item.open { border-color: rgba(74,37,144,0.13); }
+
+    .faq-q {
+      display: flex; align-items: flex-start; gap: 13px;
+      padding: 16px 20px;
+      cursor: pointer; user-select: none;
+    }
+
+    .faq-q:hover { background: #f8f5ff; }
+
+    .faq-icon {
+      width: 25px; height: 25px;
+      border-radius: 50%;
+      background: #ede8f8; color: var(--purple-light);
+      font-weight: 700; font-size: 0.8rem;
+      display: flex; align-items: center; justify-content: center;
+      flex-shrink: 0; margin-top: 2px;
+    }
+
+    .faq-q-text { flex: 1; font-weight: 600; color: var(--purple-dark); font-size: 0.94rem; }
+
+    .faq-chevron {
+      font-size: 0.72rem; color: #bbb;
+      transition: transform 0.2s; margin-top: 4px;
+    }
+
+    .faq-item.open .faq-chevron { transform: rotate(180deg); color: var(--purple-light); }
+
+    .faq-a {
+      display: none;
+      padding: 2px 20px 18px 58px;
+      font-size: 0.92rem; color: #444;
+    }
+
+    .faq-item.open .faq-a { display: block; }
+    .faq-a p { margin-bottom: 8px; }
+    .faq-a p:last-child { margin-bottom: 0; }
+
+    .faq-a .tip {
+      background: var(--teal-light);
+      border-left: 3px solid var(--teal);
+      border-radius: 5px;
+      padding: 10px 14px;
+      margin-top: 10px;
+      font-size: 0.88rem; color: #1a3d38;
+    }
+
+    .faq-a .tip strong { color: #007066; }
+
+    /* ─── CHECKLIST ─── */
+    .checklist-card {
+      background: var(--white);
+      border-radius: 14px;
+      padding: 28px 30px;
+      margin-top: 42px;
+      box-shadow: 0 2px 10px rgba(74,37,144,0.09);
+      border-top: 4px solid var(--purple-mid);
+    }
+
+    .checklist-card h3 { font-size: 1.12rem; color: var(--purple-dark); margin-bottom: 5px; }
+
+    .checklist-sub {
+      font-size: 0.87rem; color: var(--muted); margin-bottom: 20px;
+    }
+
+    .checklist-items { display: flex; flex-direction: column; gap: 9px; margin-bottom: 18px; }
+
+    .cl-item {
+      display: flex; align-items: flex-start; gap: 12px;
+      padding: 12px 15px;
+      border-radius: 8px;
+      border: 1.5px solid var(--border);
+      cursor: pointer;
+      transition: border-color 0.14s, background 0.14s;
+      user-select: none;
+    }
+
+    .cl-item:hover  { border-color: var(--teal); background: var(--teal-light); }
+    .cl-item.checked { border-color: var(--teal); background: var(--teal-light); }
+
+    .cl-box {
+      width: 21px; height: 21px;
+      border-radius: 5px;
+      border: 2px solid #ccc;
+      background: var(--white);
+      display: flex; align-items: center; justify-content: center;
+      flex-shrink: 0; margin-top: 2px;
+      transition: border-color 0.14s, background 0.14s;
+    }
+
+    .cl-item.checked .cl-box { border-color: var(--teal); background: var(--teal); }
+
+    .cl-check-mark { display: none; color: var(--purple-dark); font-size: 0.78rem; font-weight: 900; }
+    .cl-item.checked .cl-check-mark { display: block; }
+
+    .cl-text { font-size: 0.91rem; color: #333; flex: 1; }
+    .cl-item.checked .cl-text { color: #00706a; }
+
+    .checklist-score {
+      text-align: center;
+      font-size: 0.87rem; color: var(--muted);
+    }
+
+    .checklist-score strong { color: var(--purple-light); font-size: 0.97rem; }
+
+    .signoff-bar {
+      display: none;
+      background: var(--teal);
+      border-radius: 8px;
+      padding: 13px 18px;
+      text-align: center;
+      font-weight: 700; color: var(--purple-dark);
+      font-size: 0.93rem;
+      margin-top: 14px;
+    }
+
+    /* ─── SIGNATURE / CONTACT ─── */
+    .signature-section {
+      margin-top: 44px;
+      background: linear-gradient(135deg, var(--purple-dark) 0%, var(--purple-mid) 100%);
+      border-radius: 16px;
+      overflow: hidden;
+      box-shadow: 0 6px 24px rgba(46,23,96,0.28);
+      display: flex;
+      min-height: 200px;
+    }
+
+    /* teal accent left bar */
+    .sig-accent {
+      width: 6px;
+      background: var(--teal);
+      flex-shrink: 0;
+    }
+
+    .sig-body {
+      display: flex;
+      align-items: stretch;
+      flex: 1;
+      gap: 0;
+    }
+
+    /* photo column */
+    .sig-photo-col {
+      display: flex;
+      align-items: center;
+      padding: 28px 24px 28px 28px;
+    }
+
+    .sig-photo {
+      width: 110px; height: 110px;
+      border-radius: 50%;
+      border: 3px solid var(--teal);
+      object-fit: cover;
+      display: block;
+      background: #3a2070;
+      overflow: hidden;
+      flex-shrink: 0;
+    }
+
+    /* placeholder avatar shown when img fails or not provided */
+    .sig-photo-placeholder {
+      width: 110px; height: 110px;
+      border-radius: 50%;
+      border: 3px solid var(--teal);
+      background: linear-gradient(135deg, #3a2070, #5a35a0);
+      display: flex; align-items: center; justify-content: center;
+      flex-shrink: 0;
+      font-size: 2.2rem; font-weight: 700;
+      color: var(--teal);
+      letter-spacing: 0.04em;
+    }
+
+    /* divider */
+    .sig-divider {
+      width: 1px;
+      background: rgba(255,255,255,0.12);
+      margin: 24px 0;
+    }
+
+    /* info column */
+    .sig-info {
+      padding: 28px 28px 28px 26px;
+      color: var(--white);
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      flex: 1;
+    }
+
+    .sig-role-label {
+      font-size: 0.67rem;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      color: var(--teal);
+      margin-bottom: 4px;
+    }
+
+    .sig-name { font-size: 1.4rem; font-weight: 700; margin-bottom: 2px; }
+
+    .sig-title {
+      font-size: 0.88rem;
+      font-weight: 500;
+      opacity: 0.75;
+      margin-bottom: 16px;
+    }
+
+    .sig-contacts { display: flex; flex-direction: column; gap: 5px; }
+
+    .sig-contact-row {
+      display: flex; align-items: center; gap: 10px;
+      font-size: 0.86rem;
+    }
+
+    .sig-contact-icon {
+      width: 26px; height: 26px;
+      border-radius: 50%;
+      background: rgba(0,201,177,0.18);
+      display: flex; align-items: center; justify-content: center;
+      font-size: 0.75rem; flex-shrink: 0;
+    }
+
+    .sig-contact-row a { color: var(--teal); text-decoration: none; }
+    .sig-contact-row a:hover { text-decoration: underline; }
+    .sig-contact-row span { opacity: 0.82; }
+
+    /* AP logo watermark in sig */
+    .sig-ap-mark {
+      margin-left: auto;
+      padding: 28px 28px 28px 0;
+      display: flex;
+      align-items: flex-end;
+      opacity: 0.18;
+    }
+
+    /* ─── CO-BRAND BAR ─── */
+    .cobrand-bar {
+      background: var(--white);
+      border-bottom: 1px solid var(--border);
+      padding: 14px 40px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 20px;
+    }
+
+    .cobrand-bar .cb-label {
+      font-size: 0.68rem;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--muted);
+    }
+
+    .cobrand-bar .cb-x {
+      font-size: 0.8rem;
+      color: var(--border);
+      font-weight: 300;
+    }
+
+    /* AP inline logo (small) */
+    .ap-inline {
+      display: flex; align-items: center; gap: 7px;
+    }
+
+    .ap-inline svg { width: 20px; height: 22px; }
+
+    .ap-inline-text {
+      font-size: 0.82rem; font-weight: 700;
+      color: var(--purple-dark); line-height: 1.1;
+    }
+
+    .ap-inline-text span {
+      display: block; font-weight: 300;
+      font-size: 0.58rem; letter-spacing: 0.1em;
+      text-transform: uppercase; color: var(--muted);
+    }
+
+    /* SPS inline logo (small) */
+    .sps-inline { display: flex; align-items: center; }
+
+    /* intro card logo float */
+    .intro-card-inner {
+      display: flex; align-items: flex-start; gap: 16px;
+    }
+
+    .intro-card-inner .intro-text { flex: 1; }
+
+    .intro-card-logo {
+      flex-shrink: 0;
+      opacity: 0.12;
+      padding-top: 2px;
+    }
+
+    /* checklist header row */
+    .checklist-header {
+      display: flex; align-items: flex-start;
+      justify-content: space-between; gap: 12px;
+      margin-bottom: 5px;
+    }
+
+    .checklist-logos {
+      display: flex; align-items: center;
+      gap: 8px; flex-shrink: 0; padding-top: 4px;
+    }
+
+    .checklist-logos .cl-x { font-size: 0.65rem; color: var(--muted); }
+
+    /* ─── FOOTER ─── */
+    footer {
+      background: var(--white);
+      border-top: 1px solid var(--border);
+      text-align: center;
+      font-size: 0.74rem; color: #bbb;
+      padding: 24px 20px 30px;
+    }
+
+    .footer-logos {
+      display: flex; align-items: center;
+      justify-content: center; gap: 18px;
+      margin-bottom: 14px;
+    }
+
+    .footer-logos .f-x { font-size: 0.75rem; color: #ddd; }
+
+    footer a { color: #bbb; }
+
+    /* ─── RESPONSIVE ─── */
+    @media (max-width: 640px) {
+      .header-inner { flex-direction: column; align-items: flex-start; }
+      .partner-block { align-items: flex-start; }
+      .steps-bar { flex-direction: column; }
+      .step { border-right: none; border-bottom: 1px solid var(--border); }
+      .faq-a { padding-left: 20px; }
+      .signature-section { flex-direction: column; }
+      .sig-body { flex-direction: column; }
+      .sig-ap-mark { display: none; }
+      .sig-photo-col { justify-content: center; padding-bottom: 0; }
+    }
+  </style>
+</head>
+<body>
+
+<!-- ══ HEADER ══ -->
+<header>
+  <div class="header-inner">
+
+    <!-- Alternative Payments brand -->
+    <div class="ap-brand">
+      <svg class="ap-mark" viewBox="0 0 60 66" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <line x1="30" y1="4"  x2="4"  y2="62" stroke="white" stroke-width="5.5" stroke-linecap="round"/>
+        <line x1="30" y1="4"  x2="56" y2="62" stroke="white" stroke-width="5.5" stroke-linecap="round"/>
+        <line x1="30" y1="24" x2="30" y2="62" stroke="white" stroke-width="5.5" stroke-linecap="round"/>
+      </svg>
+      <div class="ap-text-block">
+        <div class="ap-alt">Alternative</div>
+        <div class="ap-pay">Payments</div>
+      </div>
+    </div>
+
+    <!-- ServicePro Solutions partner logo -->
+    <div class="partner-block">
+      <span class="partner-label">Prepared for</span>
+      <div class="sps-logo-wrap">
+        <!-- SPS logo recreation as SVG -->
+        <svg width="168" height="44" viewBox="0 0 168 44" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <!-- S shape left arc top -->
+          <text x="0" y="30" font-family="Arial, sans-serif" font-weight="900" font-size="30" fill="white" letter-spacing="-1">SPS</text>
+          <text x="0" y="44" font-family="Arial, sans-serif" font-weight="400" font-size="11.5" fill="rgba(255,255,255,0.75)" letter-spacing="0.5">ServicePro Solutions</text>
+        </svg>
+      </div>
+    </div>
+
+  </div>
+
+  <div class="header-title-row">
+    <h1>Partner <em>Quick-Start</em> Guide</h1>
+    <p>Everything your billing team needs to feel confident before go-live, in plain language.</p>
+  </div>
+</header>
+
+<!-- ══ TEAL STRIP ══ -->
+<div class="teal-strip">
+  Most partners are fully live in under 2 hours. Your onboarding specialist walks you through every step.
+</div>
+
+<!-- ══ CO-BRAND BAR ══ -->
+<div class="cobrand-bar">
+  <!-- AP small logo -->
+  <div class="ap-inline">
+    <svg viewBox="0 0 60 66" fill="none" xmlns="http://www.w3.org/2000/svg">
+      <line x1="30" y1="4"  x2="4"  y2="62" stroke="#2e1760" stroke-width="6" stroke-linecap="round"/>
+      <line x1="30" y1="4"  x2="56" y2="62" stroke="#2e1760" stroke-width="6" stroke-linecap="round"/>
+      <line x1="30" y1="24" x2="30" y2="62" stroke="#2e1760" stroke-width="6" stroke-linecap="round"/>
+    </svg>
+    <div class="ap-inline-text">Alternative<span>Payments</span></div>
+  </div>
+
+  <span class="cb-x">×</span>
+  <span class="cb-label">Prepared for</span>
+
+  <!-- SPS small logo -->
+  <div class="sps-inline">
+    <svg width="118" height="30" viewBox="0 0 168 44" fill="none" xmlns="http://www.w3.org/2000/svg">
+      <text x="0" y="30" font-family="Arial, sans-serif" font-weight="900" font-size="30" fill="#2e1760" letter-spacing="-1">SPS</text>
+      <text x="0" y="44" font-family="Arial, sans-serif" font-weight="400" font-size="11.5" fill="#6b6b8a" letter-spacing="0.5">ServicePro Solutions</text>
+    </svg>
+  </div>
+</div>
+
+<!-- ══ MAIN ══ -->
+<main>
+
+  <!-- INTRO -->
+  <div class="intro-card">
+    <div class="intro-card-inner">
+      <div class="intro-text">
+        <p class="eyebrow">Welcome, ServicePro Solutions</p>
+        <h2>You do not need a technical background to use this guide.</h2>
+        <p>These are the eight questions billing teams actually ask during their first week. Read through them before your training call, check off the knowledge items at the bottom when you are ready, and send the completed list back as your go-live sign-off.</p>
+      </div>
+      <!-- AP watermark in corner -->
+      <div class="intro-card-logo">
+        <svg width="44" height="48" viewBox="0 0 60 66" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <line x1="30" y1="4"  x2="4"  y2="62" stroke="#2e1760" stroke-width="6" stroke-linecap="round"/>
+          <line x1="30" y1="4"  x2="56" y2="62" stroke="#2e1760" stroke-width="6" stroke-linecap="round"/>
+          <line x1="30" y1="24" x2="30" y2="62" stroke="#2e1760" stroke-width="6" stroke-linecap="round"/>
+        </svg>
+      </div>
+    </div>
+  </div>
+
+  <!-- PROGRESS STEPS -->
+  <div class="steps-meta">
+    <p class="eyebrow">Your path to going live</p>
+    <p class="steps-hint">Click each step to mark it complete as you work through it with your onboarding specialist.</p>
+  </div>
+
+  <div class="steps-bar">
+    <div class="step" onclick="toggleStep(this)">
+      <div class="num"><span>1</span></div>
+      <div class="step-title">Account Setup</div>
+      <div class="step-time">Day 1</div>
+    </div>
+    <div class="step" onclick="toggleStep(this)">
+      <div class="num"><span>2</span></div>
+      <div class="step-title">Connect Your Tools</div>
+      <div class="step-time">Days 1–3</div>
+    </div>
+    <div class="step" onclick="toggleStep(this)">
+      <div class="num"><span>3</span></div>
+      <div class="step-title">Configure Payments</div>
+      <div class="step-time">Days 3–5</div>
+    </div>
+    <div class="step" onclick="toggleStep(this)">
+      <div class="num"><span>4</span></div>
+      <div class="step-title">Go Live</div>
+      <div class="step-time">Day 5–7</div>
+    </div>
+  </div>
+
+  <div class="steps-progress-text" id="stepsProgress">
+    <strong>0 of 4</strong> steps complete
+  </div>
+
+  <!-- ══ FAQ ══ -->
+  <div class="faq-section-title">Frequently Asked Questions</div>
+
+  <!-- Q1 -->
+  <div class="faq-item open">
+    <div class="faq-q" onclick="toggleFaq(this)">
+      <div class="faq-icon">Q</div>
+      <div class="faq-q-text">What is Alternative Payments and how does it change how we handle billing day to day?</div>
+      <div class="faq-chevron">▼</div>
+    </div>
+    <div class="faq-a">
+      <p>Right now your team likely uses a mix of tools to create invoices, follow up on unpaid bills, and record payments in QuickBooks. Alternative Payments brings all of that into one place.</p>
+      <p>Your customers get a clean online payment page that looks like it belongs to your company. They click a link, choose how they want to pay, and they are done. Your books update automatically. You no longer have to chase payments by phone or enter anything manually into QuickBooks.</p>
+    </div>
+  </div>
+
+  <!-- Q2 -->
+  <div class="faq-item">
+    <div class="faq-q" onclick="toggleFaq(this)">
+      <div class="faq-icon">Q</div>
+      <div class="faq-q-text">Will connecting this to QuickBooks Online change or overwrite anything in our current books?</div>
+      <div class="faq-chevron">▼</div>
+    </div>
+    <div class="faq-a">
+      <p>No. The integration reads your existing invoices and writes back payment records once a customer pays. It does not alter, delete, or reformat anything already in QuickBooks.</p>
+      <p>The connection is set up together on a screenshare call, and you can see exactly what it does before anything goes live. If anything looks off, you simply disconnect and nothing is affected.</p>
+      <div class="tip"><strong>What you need:</strong> Admin login access to QuickBooks Online. That is all that is required on your end.</div>
+    </div>
+  </div>
+
+  <!-- Q3 -->
+  <div class="faq-item">
+    <div class="faq-q" onclick="toggleFaq(this)">
+      <div class="faq-icon">Q</div>
+      <div class="faq-q-text">How does a customer actually receive and pay an invoice?</div>
+      <div class="faq-chevron">▼</div>
+    </div>
+    <div class="faq-a">
+      <p>Once your account is set up, every invoice from HaloPSA appears in Alternative Payments automatically. You send the customer a payment link, either from the platform directly or as part of your normal invoice email.</p>
+      <p>The customer clicks the link, sees a page with your company name and logo, and pays in a few clicks. They do not need to create an account or call anyone on your team.</p>
+    </div>
+  </div>
+
+  <!-- Q4 -->
+  <div class="faq-item">
+    <div class="faq-q" onclick="toggleFaq(this)">
+      <div class="faq-icon">Q</div>
+      <div class="faq-q-text">How will I know when a customer has actually paid?</div>
+      <div class="faq-chevron">▼</div>
+    </div>
+    <div class="faq-a">
+      <p>You will see the payment appear in your Alternative Payments dashboard in near real time. The invoice status updates from outstanding to paid, and that update flows back into QuickBooks automatically so your records stay in sync.</p>
+      <p>You can also set up email notifications so your billing team gets an alert the moment a payment comes through, without having to log in to check.</p>
+    </div>
+  </div>
+
+  <!-- Q5 -->
+  <div class="faq-item">
+    <div class="faq-q" onclick="toggleFaq(this)">
+      <div class="faq-icon">Q</div>
+      <div class="faq-q-text">What if a customer says they never received the invoice or the payment link?</div>
+      <div class="faq-chevron">▼</div>
+    </div>
+    <div class="faq-a">
+      <p>You can resend the payment link from the Alternative Payments dashboard in seconds. There is no need to re-create the invoice or involve anyone else. You find the invoice, click resend, and the customer gets a fresh email right away.</p>
+      <p>You can also copy and paste the payment link directly into any message, which is useful if a customer prefers text or a different email address.</p>
+      <div class="tip"><strong>Tip:</strong> All payment history and delivery records are stored in the platform, so you always have a clear record of what was sent and when.</div>
+    </div>
+  </div>
+
+  <!-- Q6 -->
+  <div class="faq-item">
+    <div class="faq-q" onclick="toggleFaq(this)">
+      <div class="faq-icon">Q</div>
+      <div class="faq-q-text">Can customers pay in parts, or does it have to be the full amount at once?</div>
+      <div class="faq-chevron">▼</div>
+    </div>
+    <div class="faq-a">
+      <p>Customers can pay the full amount by credit card or ACH bank transfer, or they can choose to pay in installments over 30, 60, or 90 days. You decide whether to offer the installments option and can turn it on or off per customer or per invoice.</p>
+      <p>When a customer pays in installments, Alternative Payments pays you the full invoice amount upfront. The customer then pays Alternative Payments over time, so your cash flow is not affected at all.</p>
+    </div>
+  </div>
+
+  <!-- Q7 -->
+  <div class="faq-item">
+    <div class="faq-q" onclick="toggleFaq(this)">
+      <div class="faq-icon">Q</div>
+      <div class="faq-q-text">What do I do if a customer asks for a refund or disputes a charge?</div>
+      <div class="faq-chevron">▼</div>
+    </div>
+    <div class="faq-a">
+      <p>Refund requests are handled through the Alternative Payments dashboard. You can initiate a full or partial refund from the transaction record, and the reversal processes automatically back to the customer's original payment method.</p>
+      <p>For formal disputes such as a credit card chargeback, your dedicated Customer Success Manager will guide you through the response process. You do not handle those alone.</p>
+      <div class="tip"><strong>Good to know:</strong> All transaction records including refunds and adjustments are logged and reconciled automatically back to QuickBooks.</div>
+    </div>
+  </div>
+
+  <!-- Q8 -->
+  <div class="faq-item">
+    <div class="faq-q" onclick="toggleFaq(this)">
+      <div class="faq-icon">Q</div>
+      <div class="faq-q-text">Who do we contact if something goes wrong on a billing day?</div>
+      <div class="faq-chevron">▼</div>
+    </div>
+    <div class="faq-a">
+      <p>During onboarding, your first call is always to your onboarding specialist, Santiago Bustos. Once you are live, your dedicated Customer Success Manager is reachable during business hours for anything urgent.</p>
+      <p>Alternative Payments also has a live support team accessible directly from within the platform, so you are never waiting on a generic email queue when something needs attention right away.</p>
+    </div>
+  </div>
+
+  <!-- ══ KNOWLEDGE CHECKLIST ══ -->
+  <div class="checklist-card">
+    <div class="checklist-header">
+      <div>
+        <p class="eyebrow">Training Sign-Off Checklist</p>
+        <h3>Complete this before go-live</h3>
+      </div>
+      <!-- both logos small, side by side -->
+      <div class="checklist-logos">
+        <div class="ap-inline">
+          <svg width="16" height="18" viewBox="0 0 60 66" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <line x1="30" y1="4"  x2="4"  y2="62" stroke="#2e1760" stroke-width="6" stroke-linecap="round"/>
+            <line x1="30" y1="4"  x2="56" y2="62" stroke="#2e1760" stroke-width="6" stroke-linecap="round"/>
+            <line x1="30" y1="24" x2="30" y2="62" stroke="#2e1760" stroke-width="6" stroke-linecap="round"/>
+          </svg>
+        </div>
+        <span class="cl-x">×</span>
+        <svg width="52" height="18" viewBox="0 0 168 44" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <text x="0" y="34" font-family="Arial, sans-serif" font-weight="900" font-size="36" fill="#2e1760" letter-spacing="-1">SPS</text>
+        </svg>
+      </div>
+    </div>
+    <p class="checklist-sub">Go through these eight items with your onboarding specialist during your training session. Once all are checked, send this page back to Santiago as your team's sign-off that you are ready to go live.</p>
+
+    <div class="checklist-items" id="checklistItems">
+      <div class="cl-item" onclick="toggleCheck(this)">
+        <div class="cl-box"><span class="cl-check-mark">✓</span></div>
+        <div class="cl-text">I can log in to the Alternative Payments portal and find the main dashboard.</div>
+      </div>
+      <div class="cl-item" onclick="toggleCheck(this)">
+        <div class="cl-box"><span class="cl-check-mark">✓</span></div>
+        <div class="cl-text">I understand how invoices move from HaloPSA into Alternative Payments and where to find them.</div>
+      </div>
+      <div class="cl-item" onclick="toggleCheck(this)">
+        <div class="cl-box"><span class="cl-check-mark">✓</span></div>
+        <div class="cl-text">I know how to send a payment link to a customer and how to resend it if needed.</div>
+      </div>
+      <div class="cl-item" onclick="toggleCheck(this)">
+        <div class="cl-box"><span class="cl-check-mark">✓</span></div>
+        <div class="cl-text">I can explain to a customer the three ways they can pay: credit card, ACH bank transfer, and installments.</div>
+      </div>
+      <div class="cl-item" onclick="toggleCheck(this)">
+        <div class="cl-box"><span class="cl-check-mark">✓</span></div>
+        <div class="cl-text">I know how to check whether a specific payment has been received and where to find the transaction record.</div>
+      </div>
+      <div class="cl-item" onclick="toggleCheck(this)">
+        <div class="cl-box"><span class="cl-check-mark">✓</span></div>
+        <div class="cl-text">I understand what auto-pay does and I know how to enable it for a customer in the platform.</div>
+      </div>
+      <div class="cl-item" onclick="toggleCheck(this)">
+        <div class="cl-box"><span class="cl-check-mark">✓</span></div>
+        <div class="cl-text">I know that payments reconcile automatically back to QuickBooks Online and I understand what that looks like in both systems.</div>
+      </div>
+      <div class="cl-item" onclick="toggleCheck(this)">
+        <div class="cl-box"><span class="cl-check-mark">✓</span></div>
+        <div class="cl-text">I know how to reach my onboarding specialist and the live support team if something goes wrong.</div>
+      </div>
+    </div>
+
+    <div class="checklist-score" id="checklistScore">
+      <strong id="scoreNum">0</strong> of 8 items complete
+    </div>
+    <div class="signoff-bar" id="signoffBar">
+      All items complete. Your team is ready to go live. Send this page back to Santiago to confirm!
+    </div>
+  </div>
+
+  <!-- ══ SIGNATURE ══ -->
+  <div class="signature-section">
+    <div class="sig-accent"></div>
+    <div class="sig-body">
+
+      <!-- Photo -->
+      <div class="sig-photo-col">
+        <div class="sig-photo-placeholder">SB</div>
+      </div>
+
+      <div class="sig-divider"></div>
+
+      <!-- Info -->
+      <div class="sig-info">
+        <div class="sig-role-label">Your Onboarding Specialist</div>
+        <div class="sig-name">Santiago Bustos</div>
+        <div class="sig-title">Onboarding Specialist &nbsp;·&nbsp; Alternative Payments</div>
+        <div class="sig-contacts">
+          <div class="sig-contact-row">
+            <div class="sig-contact-icon">✉</div>
+            <a href="mailto:s.bustos@alternativepayments.io">s.bustos@alternativepayments.io</a>
+          </div>
+          <div class="sig-contact-row">
+            <div class="sig-contact-icon">📞</div>
+            <span>+1 (415) 308-7742</span>
+          </div>
+          <div class="sig-contact-row">
+            <div class="sig-contact-icon">🌐</div>
+            <a href="https://www.alternativepayments.io" target="_blank">alternativepayments.io</a>
+          </div>
+        </div>
+      </div>
+
+      <!-- AP watermark -->
+      <div class="sig-ap-mark">
+        <svg width="54" height="60" viewBox="0 0 60 66" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <line x1="30" y1="4"  x2="4"  y2="62" stroke="white" stroke-width="6" stroke-linecap="round"/>
+          <line x1="30" y1="4"  x2="56" y2="62" stroke="white" stroke-width="6" stroke-linecap="round"/>
+          <line x1="30" y1="24" x2="30" y2="62" stroke="white" stroke-width="6" stroke-linecap="round"/>
+        </svg>
+      </div>
+
+    </div>
+  </div>
+
+</main>
+
+<!-- ══ FOOTER ══ -->
+<footer>
+  <div class="footer-logos">
+    <!-- AP logo -->
+    <div class="ap-inline">
+      <svg width="22" height="24" viewBox="0 0 60 66" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <line x1="30" y1="4"  x2="4"  y2="62" stroke="#ccc" stroke-width="6" stroke-linecap="round"/>
+        <line x1="30" y1="4"  x2="56" y2="62" stroke="#ccc" stroke-width="6" stroke-linecap="round"/>
+        <line x1="30" y1="24" x2="30" y2="62" stroke="#ccc" stroke-width="6" stroke-linecap="round"/>
+      </svg>
+      <div style="font-size:0.75rem;font-weight:700;color:#ccc;line-height:1.1;">
+        Alternative<span style="display:block;font-weight:300;font-size:0.55rem;letter-spacing:0.1em;text-transform:uppercase;">Payments</span>
+      </div>
+    </div>
+
+    <span class="f-x">×</span>
+
+    <!-- SPS logo -->
+    <svg width="52" height="20" viewBox="0 0 168 44" fill="none" xmlns="http://www.w3.org/2000/svg">
+      <text x="0" y="30" font-family="Arial, sans-serif" font-weight="900" font-size="30" fill="#ccc" letter-spacing="-1">SPS</text>
+    </svg>
+  </div>
+
+  &copy; 2026 Alternative Payments. All rights reserved.
+  &nbsp;|&nbsp;
+  <a href="https://www.alternativepayments.io/privacy-policy/">Privacy Policy</a>
+  &nbsp;|&nbsp;
+  <a href="https://www.alternativepayments.io/terms-of-use/">Terms of Service</a>
+</footer>
+
+<script>
+  function toggleFaq(el) {
+    el.closest('.faq-item').classList.toggle('open');
+  }
+
+  function toggleStep(el) {
+    el.classList.toggle('done');
+    const done  = document.querySelectorAll('.step.done').length;
+    const total = document.querySelectorAll('.step').length;
+    document.getElementById('stepsProgress').innerHTML =
+      '<strong>' + done + ' of ' + total + '</strong> steps complete';
+  }
+
+  function toggleCheck(el) {
+    el.classList.toggle('checked');
+    const total   = document.querySelectorAll('.cl-item').length;
+    const checked = document.querySelectorAll('.cl-item.checked').length;
+    document.getElementById('scoreNum').textContent = checked;
+    document.getElementById('signoffBar').style.display =
+      (checked === total) ? 'block' : 'none';
+  }
+</script>
+
+</body>
+</html>
